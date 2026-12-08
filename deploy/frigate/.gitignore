@@ -10,7 +10,7 @@ models
 *.ts
 *.db
 *.csv
-frigate/version.py
+# frigate/version.py is committed (static) so the image builds without `make version`
 web/build
 web/node_modules
 web/coverage

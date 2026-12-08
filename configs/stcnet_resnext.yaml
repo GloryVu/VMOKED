@@ -1,0 +1,28 @@
+model:
+  name: stcnet_resnext
+  backbone: se_resnext50_32x4d
+  num_classes: 2
+  num_segments: 8
+  dropout: 0.5
+
+data:
+  root: dataset/demo/classification
+  sequence_length: 8
+  residual_alpha: 10
+
+train:
+  epochs: 20
+  batch_size: 2             # larger model requires smaller batch to fit GPU memory
+  num_workers: 4
+  seed: 42
+  optimizer:
+    type: sgd
+    lr: 0.001
+    momentum: 0.9
+    weight_decay: 0.0005
+  save_dir: weight/stcnet_resnext
+  save_name: best.pth
+
+eval:
+  checkpoint: weight/stcnet_resnext/best.pth
+  batch_size: 1

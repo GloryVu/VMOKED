@@ -1,0 +1,22 @@
+model:
+  name: cnnlstm
+  num_classes: 2
+
+data:
+  root: dataset/demo/classification
+  sequence_length: 15       # longer sequence suits LSTM temporal modeling
+
+train:
+  epochs: 30
+  batch_size: 64
+  num_workers: 4
+  seed: 42
+  optimizer:
+    type: adam
+    lr: 0.0003
+  save_dir: weight/cnnlstm
+  save_name: best.pth
+
+eval:
+  checkpoint: weight/cnnlstm/best.pth
+  batch_size: 1

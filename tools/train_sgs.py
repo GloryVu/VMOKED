@@ -141,6 +141,14 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     torch.onnx.export(model, torch.randn(1, 3, a.size, a.size), a.out, opset_version=13,
                       input_names=["input"], output_names=["mask"])
+    # The timm "same" padding in the encoder stem exports as dynamic Shape/Reshape
+    # arithmetic, which TensorRT 8.4's parser rejects (IShuffleLayer on a shape
+    # tensor). The input size is fixed, so fold it away.
+    import onnx
+    import onnxsim
+    simplified, ok = onnxsim.simplify(onnx.load(a.out))
+    assert ok, "onnxsim check failed"
+    onnx.save(simplified, a.out)
     print("saved", a.out)
 
 

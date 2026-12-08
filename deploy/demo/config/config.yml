@@ -25,8 +25,8 @@ model:
   windowsize: 7
   step: 2
   preset_similarity: 0.8
-  curbbox_motion_threshold: 0.003
-  bboxes_motion_threshold: 0.003
+  curbbox_motion_threshold: 0.02   # same as src/inference; static mist scores ~0.005, real smoke 0.03-0.12
+  bboxes_motion_threshold: 0.02
 
 objects:
   track:
@@ -44,24 +44,24 @@ record:
   enabled: false
 
 cameras:
-  smoke_65:
+  forest_smoke_14:
     ffmpeg:
       inputs:
-        - path: /media/frigate/demo/smoke_65.mp4
+        - path: /media/frigate/demo/smoke_14_1.mp4
           input_args: -re -stream_loop -1 -fflags +genpts
           roles: [detect]
     detect: {width: 1280, height: 720, fps: 5}
-  smoke_67:
+  forest_tower:
     ffmpeg:
       inputs:
-        - path: /media/frigate/demo/smoke_67.mp4
+        - path: /media/frigate/demo/forest_tower.mp4
           input_args: -re -stream_loop -1 -fflags +genpts
           roles: [detect]
     detect: {width: 1280, height: 720, fps: 5}
-  nonsmoke_47:
+  forest_mist_nonsmoke:
     ffmpeg:
       inputs:
-        - path: /media/frigate/demo/nonsmoke_47.mp4
+        - path: /media/frigate/demo/non_smoke_75.mp4
           input_args: -re -stream_loop -1 -fflags +genpts
           roles: [detect]
     detect: {width: 1280, height: 720, fps: 5}

@@ -49,7 +49,9 @@ python tools/train_sgs.py --data data/sgs-dataset/data --size 640 --epochs 8 \
 ```bash
 python tools/make_demo_video.py \
     --root <wildfire_smoke_dataset>/classification/test \
-    --seqs smoke/smoke_65 smoke/smoke_67 nonsmoke/nonsmoke_47 \
+    --seqs smoke/smoke_14_1 \
+           forest_tower=smoke/smoke_01+smoke/smoke_02+smoke/smoke_08 \
+           nonsmoke/non_smoke_75 \
     --out deploy/demo/media/demo --fps 5
 ```
 

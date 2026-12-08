@@ -178,3 +178,8 @@ cython_debug/
 
 # Local tool settings
 .claude/
+
+# Deploy runtime artefacts
+deploy/models/*.onnx
+deploy/models/*.trt
+deploy/demo/media/

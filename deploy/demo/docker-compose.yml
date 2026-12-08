@@ -1,0 +1,32 @@
+# Run:  docker compose -f deploy/demo/docker-compose.yml up -d --build
+# UI:   http://localhost:5000
+services:
+  frigate:
+    container_name: vmoked-frigate
+    image: vmoked-frigate:tensorrt
+    build:
+      context: ../frigate
+      target: frigate-tensorrt
+    restart: unless-stopped
+    shm_size: "1gb"
+    depends_on: [mqtt]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ./config/config.yml:/config/config.yml
+      - ./config/labels_smoke.txt:/config/labels_smoke.txt:ro
+      - ../models:/config/models          # ONNX in, cached TensorRT engines out
+      - ./media:/media/frigate             # demo clips in media/demo, snapshots/clips out
+    ports:
+      - "5000:5000"
+  mqtt:
+    container_name: vmoked-mqtt
+    image: eclipse-mosquitto:1.6
+    restart: unless-stopped
+    ports:
+      - "1883:1883"

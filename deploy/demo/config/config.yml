@@ -1,0 +1,67 @@
+# VMOKED demo: customised Frigate (deploy/frigate) replaying WSDataset test clips
+# as cameras. YOLO-NAS L detection -> sky-ground segmentation (SGS) filter ->
+# motion measures (M1 on the tracked bbox, M2 on the current bbox) filter.
+mqtt:
+  host: mqtt
+
+detectors:
+  tensorrt:
+    type: tensorrt
+    device: 0
+
+model:
+  # ONNX files; TensorRT engines (*.trt) are built on first start and cached next to them
+  path: /config/models/yolonas_l_smoke_640.onnx
+  segmentor_path: /config/models/sgs_fpn_mobilenetv3_640.onnx
+  labelmap_path: /config/labels_smoke.txt
+  model_type: yolonas
+  width: 640
+  height: 640
+  input_tensor: nchw
+  input_pixel_format: rgb
+  labelmap:
+    0: smoke
+  # motion filter (thesis: ws = 7, s = 2)
+  windowsize: 7
+  step: 2
+  preset_similarity: 0.8
+  curbbox_motion_threshold: 0.003
+  bboxes_motion_threshold: 0.003
+
+objects:
+  track:
+    - smoke
+  filters:
+    smoke:
+      min_score: 0.4
+      threshold: 0.5
+
+snapshots:
+  enabled: true
+  bounding_box: true
+
+record:
+  enabled: false
+
+cameras:
+  smoke_65:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/demo/smoke_65.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles: [detect]
+    detect: {width: 1280, height: 720, fps: 5}
+  smoke_67:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/demo/smoke_67.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles: [detect]
+    detect: {width: 1280, height: 720, fps: 5}
+  nonsmoke_47:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/demo/nonsmoke_47.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles: [detect]
+    detect: {width: 1280, height: 720, fps: 5}

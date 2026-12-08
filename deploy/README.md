@@ -51,7 +51,7 @@ python tools/make_demo_video.py \
     --root <wildfire_smoke_dataset>/classification/test \
     --seqs smoke/smoke_14_1 \
            forest_tower=smoke/smoke_01+smoke/smoke_02+smoke/smoke_08 \
-           nonsmoke/non_smoke_75 \
+           nonsmoke/non_smoke_73 \
     --out deploy/demo/media/demo --fps 5
 ```
 

@@ -58,10 +58,10 @@ cameras:
           input_args: -re -stream_loop -1 -fflags +genpts
           roles: [detect]
     detect: {width: 1280, height: 720, fps: 5}
-  forest_mist_nonsmoke:
+  forest_nonsmoke:
     ffmpeg:
       inputs:
-        - path: /media/frigate/demo/non_smoke_75.mp4
+        - path: /media/frigate/demo/non_smoke_73.mp4
           input_args: -re -stream_loop -1 -fflags +genpts
           roles: [detect]
     detect: {width: 1280, height: 720, fps: 5}

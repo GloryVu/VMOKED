@@ -1,0 +1,17 @@
+epoch 1/8 dice_loss=0.0375 val_iou=0.9783 (1198s)
+  saved weight/sgs/sgs_fpn_mobilenetv3.pth
+epoch 2/8 dice_loss=0.0140 val_iou=0.9798 (1146s)
+  saved weight/sgs/sgs_fpn_mobilenetv3.pth
+epoch 3/8 dice_loss=0.0099 val_iou=0.9866 (1139s)
+  saved weight/sgs/sgs_fpn_mobilenetv3.pth
+epoch 4/8 dice_loss=0.0099 val_iou=0.9822 (1141s)
+epoch 5/8 dice_loss=0.0083 val_iou=0.9898 (1136s)
+  saved weight/sgs/sgs_fpn_mobilenetv3.pth
+epoch 6/8 dice_loss=0.0071 val_iou=0.9906 (1141s)
+  saved weight/sgs/sgs_fpn_mobilenetv3.pth
+epoch 7/8 dice_loss=0.0066 val_iou=0.9905 (1137s)
+epoch 8/8 dice_loss=0.0061 val_iou=0.9915 (1141s)
+  saved weight/sgs/sgs_fpn_mobilenetv3.pth
+best val IoU 0.9915
+test IoU 0.9861
+saved deploy/models/sgs_fpn_mobilenetv3_640.onnx

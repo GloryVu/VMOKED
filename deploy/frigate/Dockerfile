@@ -5,9 +5,24 @@ ARG DEBIAN_FRONTEND=noninteractive
 
 FROM debian:11 AS base
 
+# Debian 11 (bullseye) left the main mirrors: use the frozen archive
+RUN echo 'deb http://archive.debian.org/debian bullseye main contrib non-free' > /etc/apt/sources.list \
+    && echo 'deb http://archive.debian.org/debian bullseye-updates main contrib non-free' >> /etc/apt/sources.list \
+    && echo 'deb http://archive.debian.org/debian-security bullseye-security main contrib non-free' >> /etc/apt/sources.list
+
 FROM --platform=linux/amd64 debian:11 AS base_amd64
 
+# Debian 11 (bullseye) left the main mirrors: use the frozen archive
+RUN echo 'deb http://archive.debian.org/debian bullseye main contrib non-free' > /etc/apt/sources.list \
+    && echo 'deb http://archive.debian.org/debian bullseye-updates main contrib non-free' >> /etc/apt/sources.list \
+    && echo 'deb http://archive.debian.org/debian-security bullseye-security main contrib non-free' >> /etc/apt/sources.list
+
 FROM debian:11-slim AS slim-base
+
+# Debian 11 (bullseye) left the main mirrors: use the frozen archive
+RUN echo 'deb http://archive.debian.org/debian bullseye main contrib non-free' > /etc/apt/sources.list \
+    && echo 'deb http://archive.debian.org/debian bullseye-updates main contrib non-free' >> /etc/apt/sources.list \
+    && echo 'deb http://archive.debian.org/debian-security bullseye-security main contrib non-free' >> /etc/apt/sources.list
 
 FROM slim-base AS wget
 ARG DEBIAN_FRONTEND
@@ -47,7 +62,7 @@ ARG DEBIAN_FRONTEND
 COPY requirements-ov.txt /requirements-ov.txt
 RUN apt-get -qq update \
     && apt-get -qq install -y wget python3 python3-distutils \
-    && wget -q https://bootstrap.pypa.io/get-pip.py -O get-pip.py \
+    && wget -q https://bootstrap.pypa.io/pip/3.9/get-pip.py -O get-pip.py \
     && python3 get-pip.py "pip" \
     && pip install --default-timeout=1000 -r /requirements-ov.txt
 
@@ -110,8 +125,6 @@ RUN apt-get -qq update \
     apt-transport-https \
     gnupg \
     wget \
-    && apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 9165938D90FDDD2E \
-    && echo "deb http://raspbian.raspberrypi.org/raspbian/ bullseye main contrib non-free rpi" | tee /etc/apt/sources.list.d/raspi.list \
     && apt-get -qq update \
     && apt-get -qq install -y \
     python3 \
@@ -128,7 +141,7 @@ RUN apt-get -qq update \
     gcc gfortran libopenblas-dev liblapack-dev && \
     rm -rf /var/lib/apt/lists/*
 
-RUN wget -q https://bootstrap.pypa.io/get-pip.py -O get-pip.py \
+RUN wget -q https://bootstrap.pypa.io/pip/3.9/get-pip.py -O get-pip.py \
     && python3 get-pip.py "pip"
 
 # RUN if [ "${TARGETARCH}" = "arm" ]; \
@@ -136,6 +149,9 @@ RUN wget -q https://bootstrap.pypa.io/get-pip.py -O get-pip.py \
 #     && echo "extra-index-url=https://www.piwheels.org/simple" >> /etc/pip.conf; \
 #     fi
 
+# nvidia-pyindex no longer builds with current setuptools; it only adds NVIDIA's
+# index to pip, so configure that directly (nvidia-tensorrt 8.4 lives there)
+RUN printf '[global]\nextra-index-url =\n    https://pypi.nvidia.com\n    https://pypi.ngc.nvidia.com\n' > /etc/pip.conf
 COPY requirements.txt /requirements.txt
 RUN python3 -m pip install --upgrade pip
 RUN python3 -m pip install -r requirements.txt
@@ -167,7 +183,6 @@ ARG TARGETARCH
 # Add TensorRT wheels to another folder
 COPY requirements-tensorrt.txt /requirements-tensorrt.txt
 RUN mkdir -p /trt-wheels && pip3 wheel --wheel-dir=/trt-wheels -r requirements-tensorrt.txt
-RUN python3 -m pip install --upgrade tensorrt
 RUN export CUDA_PATH=/usr/local/cuda \
     && export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/TensorRT-TensorRT-8.6.1/lib
 
@@ -254,7 +269,7 @@ FROM --platform=linux/amd64 node:16 AS web-build
 
 WORKDIR /work
 COPY web/package.json web/package-lock.json ./
-RUN npm install
+RUN npm config set fetch-retries 6 && npm config set fetch-retry-maxtimeout 300000 && npm config set fetch-timeout 600000 && npm install
 
 COPY web/ ./
 RUN npm run build \

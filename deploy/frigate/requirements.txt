@@ -1,5 +1,4 @@
 scikit-build == 0.16.4
-nvidia-pyindex
 # tensorflow-gpu==2.5.1
 # # pytorch
 # onnx==1.9.0

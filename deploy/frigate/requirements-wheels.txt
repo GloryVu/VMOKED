@@ -20,11 +20,11 @@ scipy == 1.8.*
 setproctitle == 1.3.*
 ws4py == 0.5.*
 zeroconf == 0.47.*
-onnxruntime-gpu
-tensorrt
+onnxruntime-gpu == 1.16.3
+# TensorRT comes from requirements-tensorrt.txt (nvidia-tensorrt 8.4, supports Pascal GPUs)
+tflite_runtime == 2.10.0  # same version Frigate 0.12 shipped; 2.14 needs numpy>=1.23.2
 cuda-python == 11.7
 # pytorch
-nvidia-pyindex; platform_machine == 'x86_64'
 # nvidia-tensorrt == 8.4.1.3; platform_machine == 'x86_64'
 cuda-python == 11.7; platform_machine == 'x86_64'
 cython == 0.29.*; platform_machine == 'x86_64'
